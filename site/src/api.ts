@@ -1,6 +1,6 @@
 const TOKEN_KEY = 'streak_token';
 
-function getToken(): string | null {
+export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
 }
 

@@ -10,6 +10,7 @@ import discoveryRoutes from './routes/discovery';
 import matchesRoutes from './routes/matches';
 import messagesRoutes from './routes/messages';
 import premiumRoutes from './routes/premium';
+import uploadRoutes from './routes/upload';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,6 +20,9 @@ const PORT = process.env.NODE_ENV === 'production' ? 3000 : 3001;
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Serve uploaded files
+app.use('/uploads', express.static(path.join(__dirname, '../../uploads')));
 
 // Serve static frontend in production
 if (process.env.NODE_ENV === 'production') {
@@ -38,6 +42,7 @@ app.use('/api', discoveryRoutes);
 app.use('/api/matches', matchesRoutes);
 app.use('/api/messages', messagesRoutes);
 app.use('/api/premium', premiumRoutes);
+app.use('/api/upload', uploadRoutes);
 
 // SPA fallback for production
 if (process.env.NODE_ENV === 'production') {

@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth';
 import { api } from '../api';
 import StreakCard from '../components/StreakCard';
 import PremiumCard from '../components/PremiumCard';
+import PhotoUpload from '../components/PhotoUpload';
 
 type Mode = 'view' | 'edit';
 
@@ -16,6 +17,24 @@ function computeAge(birthDate: string): number {
     age--;
   }
   return age;
+}
+
+function parsePhotos(raw: unknown): string[] {
+  if (Array.isArray(raw)) return raw as string[];
+  if (typeof raw === 'string') {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    } catch {
+      // fall through
+    }
+    // comma-separated
+    return raw
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+  return [];
 }
 
 export default function ProfileScreen() {
@@ -48,7 +67,7 @@ export default function ProfileScreen() {
   const [preferAgeMin, setPreferAgeMin] = useState(18);
   const [preferAgeMax, setPreferAgeMax] = useState(99);
   const [location, setLocation] = useState('');
-  const [photos, setPhotos] = useState('');
+  const [photos, setPhotos] = useState<string[]>([]);
 
   useEffect(() => {
     if (user) {
@@ -59,13 +78,7 @@ export default function ProfileScreen() {
       setPreferAgeMin(user.prefer_age_min);
       setPreferAgeMax(user.prefer_age_max);
       setLocation(user.location);
-      setPhotos(
-        typeof user.photos === 'string'
-          ? user.photos
-          : Array.isArray(user.photos)
-            ? (user.photos as string[]).join(', ')
-            : '[]'
-      );
+      setPhotos(parsePhotos(user.photos));
     }
   }, [user, mode]);
 
@@ -103,15 +116,8 @@ export default function ProfileScreen() {
 
   function getPhotoUrl(): string | null {
     if (!user) return null;
-    try {
-      const parsed = typeof user.photos === 'string' ? JSON.parse(user.photos) : user.photos;
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed[0];
-    } catch {
-      if (typeof user.photos === 'string' && user.photos.trim()) {
-        return user.photos.split(',')[0].trim();
-      }
-    }
-    return null;
+    const parsed = parsePhotos(user.photos);
+    return parsed.length > 0 ? parsed[0] : null;
   }
 
   async function handleSave(e: FormEvent) {
@@ -121,11 +127,6 @@ export default function ProfileScreen() {
     setSaving(true);
 
     try {
-      const photoArray = photos
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean);
-
       await api.put('/api/profile', {
         name: name.trim(),
         bio: bio.trim(),
@@ -134,7 +135,7 @@ export default function ProfileScreen() {
         prefer_age_min: preferAgeMin,
         prefer_age_max: preferAgeMax,
         location: location.trim(),
-        photos: JSON.stringify(photoArray),
+        photos: JSON.stringify(photos),
       });
 
       await refreshUser();
@@ -364,18 +365,7 @@ export default function ProfileScreen() {
               />
             </div>
 
-            <div>
-              <label className="block text-sm font-medium text-text-dark">
-                Photos (comma-separated URLs)
-              </label>
-              <input
-                type="text"
-                value={photos}
-                onChange={(e) => setPhotos(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
-                placeholder="https://example.com/photo1.jpg, https://example.com/photo2.jpg"
-              />
-            </div>
+            <PhotoUpload photos={photos} onChange={setPhotos} />
 
             <button
               type="submit"
