@@ -1,0 +1,5 @@
+node_modules/
+dist/
+streak.db
+*.db
+.env
