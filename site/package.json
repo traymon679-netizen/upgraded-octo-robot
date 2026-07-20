@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "publish": "npm run build && sudo sh -c 'lsof -t -iTCP:3000 -sTCP:LISTEN | xargs -r kill' && npx vite preview --port 3000 --host 0.0.0.0 &"
+    "publish": "npm run build && cd ../server && sudo sh -c 'lsof -t -iTCP:3000 -sTCP:LISTEN | xargs -r kill' && NODE_ENV=production npx tsx src/index.ts &"
   },
   "dependencies": {
     "react": "^18.3.1",

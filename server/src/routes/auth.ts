@@ -1,4 +1,5 @@
 import { Router, Request, Response } from 'express';
+import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import db from '../db';
 import { generateToken } from '../middleware/auth';
@@ -120,6 +121,101 @@ router.post('/login', (req: Request, res: Response) => {
     res.json({ token, user: stripPassword(user) });
   } catch (err) {
     console.error('Login error:', err);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// POST /api/auth/forgot-password
+router.post('/forgot-password', (req: Request, res: Response) => {
+  try {
+    const { email } = req.body;
+
+    const emailErr = validateEmail(email);
+    if (emailErr) {
+      res.status(400).json({ error: emailErr });
+      return;
+    }
+
+    // Look up user by email
+    const user = db.prepare('SELECT id FROM users WHERE email = ?').get(email) as { id: number } | undefined;
+    if (!user) {
+      // Don't reveal whether email exists, but we need the token
+      // Return a generic message
+      res.json({ message: 'If that email is registered, a reset token has been generated.' });
+      return;
+    }
+
+    // Generate a random 32-char hex token
+    const token = crypto.randomBytes(16).toString('hex');
+
+    // Expires in 1 hour
+    const expires_at = new Date(Date.now() + 3600 * 1000).toISOString();
+
+    db.prepare(
+      'INSERT INTO password_reset_tokens (user_id, token, expires_at) VALUES (?, ?, ?)'
+    ).run(user.id, token, expires_at);
+
+    res.json({
+      message: 'Reset token generated',
+      token, // In production, token would be emailed instead of returned
+    });
+  } catch (err) {
+    console.error('Forgot password error:', err);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+// POST /api/auth/reset-password
+router.post('/reset-password', (req: Request, res: Response) => {
+  try {
+    const { token, new_password } = req.body;
+
+    const missingErr = validateRequired(['token', 'new_password'], req.body);
+    if (missingErr) {
+      res.status(400).json({ error: missingErr });
+      return;
+    }
+
+    const passwordErr = validatePassword(new_password);
+    if (passwordErr) {
+      res.status(400).json({ error: passwordErr });
+      return;
+    }
+
+    // Find the token record
+    const resetRecord = db.prepare(
+      'SELECT * FROM password_reset_tokens WHERE token = ?'
+    ).get(token) as { id: number; user_id: number; token: string; expires_at: string; used: number } | undefined;
+
+    if (!resetRecord) {
+      res.status(400).json({ error: 'Invalid or expired reset token' });
+      return;
+    }
+
+    // Check if already used
+    if (resetRecord.used) {
+      res.status(400).json({ error: 'This reset token has already been used' });
+      return;
+    }
+
+    // Check if expired
+    if (new Date(resetRecord.expires_at) < new Date()) {
+      res.status(400).json({ error: 'This reset token has expired' });
+      return;
+    }
+
+    // Hash the new password
+    const password_hash = bcrypt.hashSync(new_password, 10);
+
+    // Update the user's password
+    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(password_hash, resetRecord.user_id);
+
+    // Mark token as used
+    db.prepare('UPDATE password_reset_tokens SET used = 1 WHERE id = ?').run(resetRecord.id);
+
+    res.json({ message: 'Password reset successfully' });
+  } catch (err) {
+    console.error('Reset password error:', err);
     res.status(500).json({ error: 'Internal server error' });
   }
 });
