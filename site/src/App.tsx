@@ -13,10 +13,10 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="flex min-h-screen items-center justify-center bg-bg-light">
         <div className="text-center">
           <div className="text-5xl animate-pulse">🔥</div>
-          <p className="mt-2 text-sm text-gray-500">Loading...</p>
+          <p className="mt-2 text-sm text-text-medium">Loading...</p>
         </div>
       </div>
     );
@@ -34,10 +34,10 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="flex min-h-screen items-center justify-center bg-bg-light">
         <div className="text-center">
           <div className="text-5xl animate-pulse">🔥</div>
-          <p className="mt-2 text-sm text-gray-500">Loading...</p>
+          <p className="mt-2 text-sm text-text-medium">Loading...</p>
         </div>
       </div>
     );

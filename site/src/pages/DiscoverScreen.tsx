@@ -107,8 +107,8 @@ export default function DiscoverScreen() {
     return (
       <div className="flex min-h-[80vh] items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto h-16 w-16 animate-spin rounded-full border-4 border-orange-200 border-t-orange-500" />
-          <p className="mt-4 text-sm text-gray-500">Finding people near you...</p>
+          <div className="mx-auto h-16 w-16 animate-spin rounded-full border-4 border-blue-200 border-t-fb-blue" />
+          <p className="mt-4 text-sm text-text-medium">Finding people near you...</p>
         </div>
       </div>
     );
@@ -120,10 +120,10 @@ export default function DiscoverScreen() {
       <div className="flex min-h-[80vh] items-center justify-center px-4">
         <div className="text-center">
           <div className="text-5xl">😕</div>
-          <p className="mt-3 text-sm text-gray-600">{error}</p>
+          <p className="mt-3 text-sm text-text-medium">{error}</p>
           <button
             onClick={fetchProfiles}
-            className="mt-4 rounded-full bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white shadow transition-colors hover:bg-orange-600"
+            className="mt-4 rounded-full bg-fb-blue px-6 py-2.5 text-sm font-semibold text-white shadow transition-colors hover:bg-fb-blue-dark"
           >
             Try Again
           </button>
@@ -138,10 +138,10 @@ export default function DiscoverScreen() {
       <div className="flex min-h-[80vh] items-center justify-center px-4">
         <div className="text-center">
           <div className="text-6xl">🔥</div>
-          <h2 className="mt-4 text-xl font-bold text-gray-800">
+          <h2 className="mt-4 text-xl font-bold text-text-dark">
             No more profiles nearby
           </h2>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-text-medium">
             Check back after you maintain your streak!
           </p>
         </div>
@@ -155,15 +155,15 @@ export default function DiscoverScreen() {
       {/* Premium streak filter bar */}
       {isPremium && (
         <div className="mb-4 flex items-center justify-center gap-2">
-          <span className="text-xs font-medium text-gray-500 mr-1">🔥</span>
+          <span className="text-xs font-medium text-text-medium mr-1">🔥</span>
           {STREAK_FILTERS.map((filter) => (
             <button
               key={filter.value}
               onClick={() => handleFilterChange(filter.value)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
                 minStreak === filter.value
-                  ? 'bg-orange-500 text-white shadow'
-                  : 'bg-white text-gray-600 hover:bg-orange-100 border border-gray-200'
+                  ? 'bg-fb-blue text-white shadow'
+                  : 'bg-white text-text-medium hover:bg-blue-50 border border-gray-200'
               }`}
             >
               {filter.label}

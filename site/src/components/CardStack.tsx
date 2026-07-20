@@ -49,7 +49,6 @@ export default function CardStack({
   const handlePointerDown = useCallback(
     (e: React.PointerEvent) => {
       if (isAnimatingOut || profiles.length === 0) return;
-      // Capture pointer for tracking outside the element
       (e.target as HTMLElement).setPointerCapture(e.pointerId);
       startX.current = e.clientX;
       if (cardRef.current) {
@@ -78,13 +77,10 @@ export default function CardStack({
       const threshold = cardWidth.current * SWIPE_THRESHOLD;
 
       if (delta > threshold) {
-        // Swipe right = like
         triggerSwipe('like', delta);
       } else if (delta < -threshold) {
-        // Swipe left = pass
         triggerSwipe('pass', delta);
       } else {
-        // Spring back
         setDragX(0);
       }
     },
@@ -99,7 +95,6 @@ export default function CardStack({
       setSwipeDir(direction);
       setRemovingProfileId(profileId);
 
-      // Fly off screen in the direction
       const flyDistance =
         (direction === 'like' ? 1 : -1) *
         (cardWidth.current * 1.5 + Math.abs(currentDelta));
@@ -125,20 +120,16 @@ export default function CardStack({
     [isAnimatingOut, profiles.length, triggerSwipe]
   );
 
-  // Compute visible cards (current + up to 2 behind)
   const visibleCount = isAnimatingOut ? 0 : Math.min(profiles.length, 3);
   const visibleCards = profiles.slice(0, visibleCount);
 
-  // If animating out and no more cards, still show the animating card briefly
   const topProfile = profiles[0];
 
-  // Rotation based on drag
   const rotation =
     cardWidth.current > 0
       ? (dragX / cardWidth.current) * MAX_ROTATION
       : 0;
 
-  // Opacity of like/pass labels
   const likeOpacity = Math.min(Math.max(dragX / (cardWidth.current * SWIPE_THRESHOLD), 0), 1);
   const passOpacity = Math.min(Math.max(-dragX / (cardWidth.current * SWIPE_THRESHOLD), 0), 1);
 
@@ -148,7 +139,6 @@ export default function CardStack({
       <div
         className="relative w-full"
         style={{
-          // Approximate aspect for a dating card; ~70vh on mobile
           height: 'min(70vh, 560px)',
         }}
       >
@@ -195,7 +185,6 @@ export default function CardStack({
           >
             {/* LIKE / PASS labels */}
             <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden rounded-2xl">
-              {/* LIKE label — top-right, green */}
               <div
                 className="absolute right-6 top-8 rounded-lg border-4 border-green-500 px-4 py-2 text-3xl font-extrabold text-green-500"
                 style={{
@@ -205,9 +194,8 @@ export default function CardStack({
               >
                 LIKE
               </div>
-              {/* PASS label — top-left, red */}
               <div
-                className="absolute left-6 top-8 rounded-lg border-4 border-red-500 px-4 py-2 text-3xl font-extrabold text-red-500"
+                className="absolute left-6 top-8 rounded-lg border-4 border-danger px-4 py-2 text-3xl font-extrabold text-danger"
                 style={{
                   opacity: passOpacity,
                   transform: `rotate(-15deg)`,
@@ -228,7 +216,7 @@ export default function CardStack({
           {/* Pass button (red X) */}
           <button
             onClick={() => handleButtonSwipe('pass')}
-            className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-red-400 bg-white text-red-500 shadow-lg transition-transform hover:scale-110 active:scale-95"
+            className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-danger shadow-lg transition-transform hover:scale-110 active:scale-95"
             aria-label="Pass"
           >
             <svg
@@ -248,7 +236,7 @@ export default function CardStack({
           {/* Like button (green heart) */}
           <button
             onClick={() => handleButtonSwipe('like')}
-            className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-green-400 bg-white text-green-500 shadow-lg transition-transform hover:scale-110 active:scale-95"
+            className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-success shadow-lg transition-transform hover:scale-110 active:scale-95"
             aria-label="Like"
           >
             <svg

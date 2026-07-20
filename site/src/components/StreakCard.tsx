@@ -33,53 +33,59 @@ export default function StreakCard({
   }
 
   return (
-    <div className="rounded-2xl bg-gradient-to-br from-orange-50 to-red-50 p-5 shadow-md">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="text-4xl">🔥</span>
-          <div>
-            <div className="text-3xl font-bold text-gray-800">{streakCount}</div>
-            <div className="text-sm text-gray-500">week streak</div>
+    <div className="overflow-hidden rounded-2xl shadow-md">
+      {/* Instagram gradient top bar */}
+      <div className="bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] px-5 py-4">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <span className="text-4xl">🔥</span>
+            <div>
+              <div className="text-4xl font-script font-bold text-white">{streakCount}</div>
+              <div className="text-sm text-white/80">week streak</div>
+            </div>
           </div>
-        </div>
-        <div>
-          {checkedInThisWeek ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-700">
-              ✅ Checked in
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1 rounded-full bg-yellow-100 px-3 py-1 text-sm font-medium text-yellow-700">
-              ⚠️ Not checked in
-            </span>
-          )}
+          <div>
+            {checkedInThisWeek ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-sm font-medium text-white">
+                ✅ Checked in
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1 text-sm font-medium text-white">
+                ⚠️ Not checked in
+              </span>
+            )}
+          </div>
         </div>
       </div>
 
-      {streakStartDate && (
-        <p className="mt-3 text-xs text-gray-500">
-          Streak started: {new Date(streakStartDate).toLocaleDateString()}
-        </p>
-      )}
+      {/* White card body */}
+      <div className="bg-white px-5 py-4">
+        {streakStartDate && (
+          <p className="text-xs text-text-medium">
+            Streak started: {new Date(streakStartDate).toLocaleDateString()}
+          </p>
+        )}
 
-      {streakFreezesRemaining > 0 && (
-        <p className="mt-1 text-xs text-blue-600">
-          ❄️ {streakFreezesRemaining} freeze{streakFreezesRemaining !== 1 ? 's' : ''} remaining
-        </p>
-      )}
+        {streakFreezesRemaining > 0 && (
+          <p className="mt-1 text-xs text-fb-blue">
+            ❄️ {streakFreezesRemaining} freeze{streakFreezesRemaining !== 1 ? 's' : ''} remaining
+          </p>
+        )}
 
-      {error && (
-        <p className="mt-2 text-sm text-red-500">{error}</p>
-      )}
+        {error && (
+          <p className="mt-2 text-sm text-danger">{error}</p>
+        )}
 
-      {!checkedInThisWeek && (
-        <button
-          onClick={handleCheckin}
-          disabled={checkingIn}
-          className="mt-4 w-full rounded-lg bg-gradient-to-r from-orange-500 to-red-500 py-3 font-semibold text-white shadow-md transition-opacity hover:opacity-90 disabled:opacity-60"
-        >
-          {checkingIn ? 'Checking in...' : 'Check In 🔥'}
-        </button>
-      )}
+        {!checkedInThisWeek && (
+          <button
+            onClick={handleCheckin}
+            disabled={checkingIn}
+            className="mt-4 w-full rounded-full bg-fb-blue py-3 font-semibold text-white shadow-md transition-opacity hover:opacity-90 disabled:opacity-60"
+          >
+            {checkingIn ? 'Checking in...' : 'Check In 🔥'}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

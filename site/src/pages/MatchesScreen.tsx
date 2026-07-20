@@ -53,7 +53,7 @@ export default function MatchesScreen() {
     return (
       <div>
         <div className="border-b border-gray-200 px-4 py-3">
-          <h1 className="text-xl font-bold">Matches</h1>
+          <h1 className="text-xl font-bold text-text-dark">Matches</h1>
         </div>
         <SkeletonRow />
         <SkeletonRow />
@@ -70,10 +70,10 @@ export default function MatchesScreen() {
       <div className="flex min-h-[80vh] items-center justify-center px-4">
         <div className="text-center">
           <div className="text-5xl">😕</div>
-          <p className="mt-3 text-sm text-gray-600">{error}</p>
+          <p className="mt-3 text-sm text-text-medium">{error}</p>
           <button
             onClick={fetchMatches}
-            className="mt-4 rounded-full bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white shadow transition-colors hover:bg-orange-600"
+            className="mt-4 rounded-full bg-fb-blue px-6 py-2.5 text-sm font-semibold text-white shadow transition-colors hover:bg-fb-blue-dark"
           >
             Try Again
           </button>
@@ -88,15 +88,15 @@ export default function MatchesScreen() {
       <div className="flex min-h-[80vh] items-center justify-center px-4">
         <div className="text-center">
           <div className="text-6xl">🔥</div>
-          <h2 className="mt-4 text-xl font-bold text-gray-800">
+          <h2 className="mt-4 text-xl font-bold text-text-dark">
             No matches yet — keep swiping!
           </h2>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-text-medium">
             When someone you like also likes you, they'll appear here.
           </p>
           <a
             href="/discover"
-            className="mt-4 inline-block rounded-full bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white shadow transition-colors hover:bg-orange-600"
+            className="mt-4 inline-block rounded-full bg-fb-blue px-6 py-2.5 text-sm font-semibold text-white shadow transition-colors hover:bg-fb-blue-dark"
           >
             Discover People
           </a>
@@ -110,10 +110,10 @@ export default function MatchesScreen() {
     <div>
       <div className="sticky top-0 z-10 border-b border-gray-200 bg-white">
         <div className="flex items-center justify-between px-4 py-3">
-          <h1 className="text-xl font-bold">Matches</h1>
+          <h1 className="text-xl font-bold text-text-dark">Matches</h1>
           <button
             onClick={fetchMatches}
-            className="text-sm font-medium text-orange-600 hover:text-orange-700"
+            className="text-sm font-medium text-fb-blue hover:underline"
           >
             Refresh
           </button>

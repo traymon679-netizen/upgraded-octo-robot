@@ -1,5 +1,6 @@
 node_modules/
 dist/
-streak.db
 *.db
+*.db-shm
+*.db-wal
 .env

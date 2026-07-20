@@ -160,17 +160,17 @@ export default function ProfileScreen() {
   const displayCheckedIn = streakStatus?.checked_in_this_week ?? false;
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-4">
+    <div className="min-h-screen bg-bg-light pb-4">
       {/* Header */}
       <div className="sticky top-0 z-10 flex items-center justify-between bg-white px-4 py-3 shadow-sm">
-        <h1 className="text-xl font-bold text-gray-800">Profile</h1>
+        <h1 className="text-xl font-bold text-text-dark">Profile</h1>
         <button
           onClick={() => {
             setMode(mode === 'view' ? 'edit' : 'view');
             setError('');
             setSuccess('');
           }}
-          className="rounded-lg bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 text-sm font-semibold text-white shadow-md transition-opacity hover:opacity-90"
+          className="rounded-lg bg-fb-blue px-4 py-2 text-sm font-semibold text-white shadow-md transition-opacity hover:opacity-90"
         >
           {mode === 'view' ? 'Edit' : 'Cancel'}
         </button>
@@ -189,7 +189,7 @@ export default function ProfileScreen() {
             {/* Profile card */}
             <div className="rounded-2xl bg-white p-6 shadow-md">
               <div className="flex items-center gap-4">
-                <div className="h-20 w-20 overflow-hidden rounded-full bg-gradient-to-br from-orange-400 to-pink-500 flex items-center justify-center">
+                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#833AB4] via-[#FD1D1D] to-[#F77737]">
                   {photoUrl ? (
                     <img
                       src={photoUrl}
@@ -200,25 +200,25 @@ export default function ProfileScreen() {
                       }}
                     />
                   ) : (
-                    <span className="text-3xl">{user.name.charAt(0).toUpperCase()}</span>
+                    <span className="text-3xl text-white">{user.name.charAt(0).toUpperCase()}</span>
                   )}
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-gray-800">
+                  <h2 className="text-2xl font-script font-bold text-text-dark">
                     {user.name}, {age}
                   </h2>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-text-medium">
                     {user.gender} {user.location ? `· ${user.location}` : ''}
                   </p>
                 </div>
               </div>
 
               {user.bio && (
-                <p className="mt-4 text-sm text-gray-700 leading-relaxed">{user.bio}</p>
+                <p className="mt-4 text-sm text-text-dark leading-relaxed">{user.bio}</p>
               )}
 
               <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                <span className="rounded-full bg-orange-100 px-3 py-1 text-orange-700">
+                <span className="rounded-full bg-blue-100 px-3 py-1 text-blue-700">
                   👤 {user.gender}
                 </span>
                 <span className="rounded-full bg-purple-100 px-3 py-1 text-purple-700">
@@ -259,7 +259,7 @@ export default function ProfileScreen() {
                 await refreshUser();
                 await loadStreakStatus();
               }}
-              className="w-full rounded-lg border border-gray-300 bg-white py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
+              className="w-full rounded-lg border border-gray-300 bg-white py-3 text-sm font-medium text-text-medium transition-colors hover:bg-gray-50"
             >
               🔄 Refresh Profile
             </button>
@@ -270,7 +270,7 @@ export default function ProfileScreen() {
                 logout();
                 navigate('/login', { replace: true });
               }}
-              className="w-full rounded-lg border border-red-200 bg-white py-3 text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
+              className="w-full rounded-lg border border-red-200 bg-white py-3 text-sm font-medium text-danger transition-colors hover:bg-red-50"
             >
               🚪 Log Out
             </button>
@@ -279,33 +279,33 @@ export default function ProfileScreen() {
           /* Edit form */
           <form onSubmit={handleSave} className="rounded-2xl bg-white p-6 shadow-md space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700">Name</label>
+              <label className="block text-sm font-medium text-text-dark">Name</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Bio</label>
+              <label className="block text-sm font-medium text-text-dark">Bio</label>
               <textarea
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 rows={3}
-                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
                 placeholder="Tell people about yourself..."
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Gender</label>
+              <label className="block text-sm font-medium text-text-dark">Gender</label>
               <select
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
               >
                 <option value="male">Male</option>
                 <option value="female">Female</option>
@@ -315,11 +315,11 @@ export default function ProfileScreen() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Preference: Gender</label>
+              <label className="block text-sm font-medium text-text-dark">Preference: Gender</label>
               <select
                 value={preferGender}
                 onChange={(e) => setPreferGender(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
               >
                 <option value="all">All</option>
                 <option value="male">Male</option>
@@ -330,49 +330,49 @@ export default function ProfileScreen() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Age Min</label>
+                <label className="block text-sm font-medium text-text-dark">Age Min</label>
                 <input
                   type="number"
                   value={preferAgeMin}
                   onChange={(e) => setPreferAgeMin(Number(e.target.value))}
                   min={18}
                   max={99}
-                  className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                  className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Age Max</label>
+                <label className="block text-sm font-medium text-text-dark">Age Max</label>
                 <input
                   type="number"
                   value={preferAgeMax}
                   onChange={(e) => setPreferAgeMax(Number(e.target.value))}
                   min={18}
                   max={99}
-                  className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                  className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">Location</label>
+              <label className="block text-sm font-medium text-text-dark">Location</label>
               <input
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
                 placeholder="City, State"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700">
+              <label className="block text-sm font-medium text-text-dark">
                 Photos (comma-separated URLs)
               </label>
               <input
                 type="text"
                 value={photos}
                 onChange={(e) => setPhotos(e.target.value)}
-                className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
                 placeholder="https://example.com/photo1.jpg, https://example.com/photo2.jpg"
               />
             </div>
@@ -380,7 +380,7 @@ export default function ProfileScreen() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full rounded-lg bg-gradient-to-r from-orange-500 to-red-500 py-3 font-semibold text-white shadow-md transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="w-full rounded-full bg-fb-blue py-3 font-semibold text-white shadow-md transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {saving ? 'Saving...' : 'Save'}
             </button>

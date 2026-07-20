@@ -50,7 +50,7 @@ export default function MatchRow({ matchId, user, lastMessage }: MatchRowProps) 
           className="h-12 w-12 flex-shrink-0 rounded-full object-cover"
         />
       ) : (
-        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 to-red-500">
+        <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#833AB4] via-[#FD1D1D] to-[#F77737]">
           <span className="text-sm font-bold text-white">{initials}</span>
         </div>
       )}
@@ -58,14 +58,14 @@ export default function MatchRow({ matchId, user, lastMessage }: MatchRowProps) 
       {/* Info */}
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <span className="truncate font-semibold text-gray-900">
+          <span className="truncate font-semibold text-text-dark">
             {user.name}
           </span>
-          <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-700">
+          <span className="inline-flex flex-shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] px-2 py-0.5 text-xs font-semibold text-white">
             🔥 {user.streak_count}
           </span>
         </div>
-        <p className="truncate text-sm text-gray-500">
+        <p className="truncate text-sm text-text-medium">
           {lastMessage ? lastMessage.text : 'Say hi! 👋'}
         </p>
       </div>

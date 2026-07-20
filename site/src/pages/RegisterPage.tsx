@@ -77,13 +77,12 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-orange-400 via-red-400 to-pink-500 p-4">
-      <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl">
+    <div className="flex min-h-screen items-center justify-center bg-bg-light p-4">
+      <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-lg">
         {/* Brand */}
         <div className="mb-6 text-center">
-          <div className="text-5xl">🔥</div>
-          <h1 className="mt-2 text-3xl font-bold text-gray-800">Streak</h1>
-          <p className="mt-1 text-sm text-gray-500">Create your account</p>
+          <h1 className="text-5xl font-script font-bold text-fb-blue">Streak</h1>
+          <p className="mt-1 text-sm text-text-medium">Create your account</p>
         </div>
 
         {apiError && (
@@ -94,7 +93,7 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="name" className="block text-sm font-medium text-text-dark">
               Name
             </label>
             <input
@@ -102,17 +101,17 @@ export default function RegisterPage() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+              className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark placeholder-gray-400 focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
               placeholder="Your name"
               autoComplete="name"
             />
             {fieldErrors.name && (
-              <p className="mt-1 text-sm text-red-500">{fieldErrors.name}</p>
+              <p className="mt-1 text-sm text-danger">{fieldErrors.name}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="email" className="block text-sm font-medium text-text-dark">
               Email
             </label>
             <input
@@ -120,18 +119,18 @@ export default function RegisterPage() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+              className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark placeholder-gray-400 focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
               placeholder="you@example.com"
               autoComplete="email"
               inputMode="email"
             />
             {fieldErrors.email && (
-              <p className="mt-1 text-sm text-red-500">{fieldErrors.email}</p>
+              <p className="mt-1 text-sm text-danger">{fieldErrors.email}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="password" className="block text-sm font-medium text-text-dark">
               Password
             </label>
             <input
@@ -139,24 +138,24 @@ export default function RegisterPage() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-400 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+              className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark placeholder-gray-400 focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
               placeholder="At least 8 characters"
               autoComplete="new-password"
             />
             {fieldErrors.password && (
-              <p className="mt-1 text-sm text-red-500">{fieldErrors.password}</p>
+              <p className="mt-1 text-sm text-danger">{fieldErrors.password}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="gender" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="gender" className="block text-sm font-medium text-text-dark">
               Gender
             </label>
             <select
               id="gender"
               value={gender}
               onChange={(e) => setGender(e.target.value)}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+              className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
             >
               <option value="">Select...</option>
               <option value="male">Male</option>
@@ -165,12 +164,12 @@ export default function RegisterPage() {
               <option value="other">Other</option>
             </select>
             {fieldErrors.gender && (
-              <p className="mt-1 text-sm text-red-500">{fieldErrors.gender}</p>
+              <p className="mt-1 text-sm text-danger">{fieldErrors.gender}</p>
             )}
           </div>
 
           <div>
-            <label htmlFor="birth_date" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="birth_date" className="block text-sm font-medium text-text-dark">
               Birth Date
             </label>
             <input
@@ -178,25 +177,25 @@ export default function RegisterPage() {
               type="date"
               value={birthDate}
               onChange={(e) => setBirthDate(e.target.value)}
-              className="mt-1 block w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
+              className="mt-1 block w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-3 text-text-dark focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
             />
             {fieldErrors.birth_date && (
-              <p className="mt-1 text-sm text-red-500">{fieldErrors.birth_date}</p>
+              <p className="mt-1 text-sm text-danger">{fieldErrors.birth_date}</p>
             )}
           </div>
 
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-gradient-to-r from-orange-500 to-red-500 py-3 font-semibold text-white shadow-md transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="w-full rounded-full bg-fb-blue py-3 font-semibold text-white shadow-md transition-opacity hover:opacity-90 disabled:opacity-60"
           >
             {submitting ? 'Creating account...' : 'Sign Up'}
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-500">
+        <p className="mt-6 text-center text-sm text-text-medium">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-orange-600 hover:text-orange-500">
+          <Link to="/login" className="font-medium text-fb-blue hover:underline">
             Log in
           </Link>
         </p>

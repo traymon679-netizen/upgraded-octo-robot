@@ -121,7 +121,6 @@ export default function ChatScreen() {
   // Scroll to bottom after initial load
   useEffect(() => {
     if (!isLoading && messages.length > 0) {
-      // Use 'auto' (instant) for initial load, 'smooth' for subsequent
       scrollToBottom(false);
     }
   }, [isLoading, messages.length, scrollToBottom]);
@@ -214,7 +213,7 @@ export default function ChatScreen() {
         <div className="flex items-center gap-3 border-b border-gray-200 bg-white px-4 py-3">
           <button
             onClick={() => navigate('/matches')}
-            className="font-medium text-orange-600"
+            className="font-medium text-fb-blue"
           >
             ← Back
           </button>
@@ -222,10 +221,10 @@ export default function ChatScreen() {
         <div className="flex flex-1 items-center justify-center px-4">
           <div className="text-center">
             <div className="text-5xl">{is403 ? '🔒' : '😕'}</div>
-            <p className="mt-3 text-sm text-gray-600">{error}</p>
+            <p className="mt-3 text-sm text-text-medium">{error}</p>
             <button
               onClick={() => navigate('/matches')}
-              className="mt-4 rounded-full bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white shadow"
+              className="mt-4 rounded-full bg-fb-blue px-6 py-2.5 text-sm font-semibold text-white shadow"
             >
               Back to Matches
             </button>
@@ -242,14 +241,14 @@ export default function ChatScreen() {
         <div className="flex items-center gap-3 border-b border-gray-200 bg-white px-4 py-3">
           <button
             onClick={() => navigate('/matches')}
-            className="font-medium text-orange-600"
+            className="font-medium text-fb-blue"
           >
             ← Back
           </button>
           <div className="h-4 w-24 animate-pulse rounded bg-gray-200" />
         </div>
         <div className="flex flex-1 items-center justify-center">
-          <p className="animate-pulse text-gray-400">Loading messages...</p>
+          <p className="animate-pulse text-text-medium">Loading messages...</p>
         </div>
       </div>
     );
@@ -261,12 +260,12 @@ export default function ChatScreen() {
   const headerInitials = otherUser ? getInitials(otherUser.name) : '';
 
   return (
-    <div className="flex h-screen flex-col bg-gray-50">
+    <div className="flex h-screen flex-col bg-white">
       {/* Header */}
       <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-gray-200 bg-white px-4 py-3">
         <button
           onClick={() => navigate('/matches')}
-          className="flex-shrink-0 font-medium text-orange-600"
+          className="flex-shrink-0 font-medium text-fb-blue"
         >
           ← Back
         </button>
@@ -277,13 +276,13 @@ export default function ChatScreen() {
             className="h-8 w-8 rounded-full object-cover"
           />
         ) : (
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 to-red-500">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#833AB4] via-[#FD1D1D] to-[#F77737]">
             <span className="text-xs font-bold text-white">
               {headerInitials}
             </span>
           </div>
         )}
-        <span className="truncate font-semibold text-gray-900">
+        <span className="truncate font-semibold text-text-dark">
           {otherUser?.name || 'Chat'}
         </span>
       </div>
@@ -291,13 +290,13 @@ export default function ChatScreen() {
       {/* Messages */}
       <div
         ref={messagesContainerRef}
-        className="flex-1 overflow-y-auto px-4 py-3"
+        className="flex-1 overflow-y-auto bg-bg-light px-4 py-3"
       >
         {messages.length === 0 ? (
           <div className="flex h-full items-center justify-center">
             <div className="text-center">
               <div className="text-5xl">👋</div>
-              <p className="mt-3 text-gray-500">
+              <p className="mt-3 text-text-medium">
                 No messages yet — say hello!
               </p>
             </div>
@@ -318,8 +317,8 @@ export default function ChatScreen() {
                   <div
                     className={`max-w-[75%] rounded-2xl px-4 py-2 text-sm ${
                       isMine
-                        ? 'rounded-br-md bg-gradient-to-r from-orange-500 to-amber-500 text-white'
-                        : 'rounded-bl-md bg-white text-gray-800 shadow-sm'
+                        ? 'rounded-br-md bg-fb-blue text-white'
+                        : 'rounded-bl-md bg-bubble-received text-text-dark'
                     }`}
                   >
                     <p className="whitespace-pre-wrap break-words">
@@ -344,14 +343,14 @@ export default function ChatScreen() {
             onChange={(e) => setNewMessage(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Type a message..."
-            className="flex-1 rounded-full border border-gray-300 px-4 py-2 text-sm focus:border-orange-400 focus:outline-none focus:ring-1 focus:ring-orange-400"
+            className="flex-1 rounded-full border border-gray-300 bg-gray-50 px-4 py-2 text-sm focus:border-fb-blue focus:outline-none focus:ring-1 focus:ring-fb-blue"
             maxLength={1000}
             disabled={isSending}
           />
           <button
             onClick={handleSend}
             disabled={!newMessage.trim() || isSending}
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white transition-opacity disabled:opacity-50"
+            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-fb-blue text-white transition-opacity disabled:opacity-50"
             aria-label="Send message"
           >
             <span className="text-lg">📨</span>
