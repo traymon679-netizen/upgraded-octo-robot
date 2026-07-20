@@ -2,7 +2,7 @@
 set -euo pipefail
 
 BASE="http://127.0.0.1:3001"
-DB_PATH="/home/team/shared/server/streak.db"
+DB_PATH="/home/team/shared/streak.db"
 PASS=0
 FAIL=0
 
@@ -55,7 +55,7 @@ trap cleanup EXIT
 echo "── Starting server ──"
 
 # Remove old DB so we start fresh
-rm -f "$DB_PATH"
+rm -f "$DB_PATH" "$DB_PATH-wal" "$DB_PATH-shm"
 
 cd /home/team/shared/server
 PORT=3001 npx tsx src/index.ts &

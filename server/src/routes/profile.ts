@@ -107,7 +107,11 @@ router.put('/', (req: Request, res: Response) => {
     db.prepare(sql).run(...values);
 
     // Return updated user
-    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.userId) as Record<string, unknown>;
+    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.userId) as Record<string, unknown> | undefined;
+    if (!user) {
+      res.status(404).json({ error: 'User not found' });
+      return;
+    }
     res.json({ user: stripPassword(user) });
   } catch (err) {
     console.error('PUT /profile error:', err);
